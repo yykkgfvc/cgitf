@@ -1,0 +1,332 @@
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "y00klh0H4x f3x"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local Frame = Instance.new("Frame")
+Frame.Parent = screenGui
+Frame.BackgroundColor3 = Color3.fromRGB(160, 32, 240)
+Frame.BorderColor3 = Color3.fromRGB(0, 255, 255)
+Frame.BorderSizePixel = 2
+Frame.Position = UDim2.new(0.373265147, 0, 0.30276382, 0)
+Frame.Size = UDim2.new(0, 681, 0, 393)
+
+local TextLabel = Instance.new("TextLabel")
+TextLabel.Parent = Frame
+TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundTransparency = 1.000
+TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.BorderSizePixel = 0
+TextLabel.Size = UDim2.new(0, 574, 0, 50)
+TextLabel.Font = Enum.Font.SourceSans
+TextLabel.Text = "y00klh0H4x f3x gui"
+TextLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+TextLabel.TextSize = 33.000
+
+local function makeBtn(name, text, position, size, textSize)
+    local btn = Instance.new("TextButton")
+    btn.Name = name
+    btn.Parent = Frame
+    btn.BackgroundColor3 = Color3.fromRGB(90, 126, 225)
+    btn.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    btn.BorderSizePixel = 2
+    btn.Position = position
+    btn.Size = size
+    btn.Font = Enum.Font.Gotham
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(0, 0, 0)
+    btn.TextSize = textSize or 14.000
+    
+    return btn
+end
+
+local btnHint = makeBtn("Hint", "title all y00klh0H4x", UDim2.new(0.0367107205, 0, 0.793893158, 0), UDim2.new(0, 112, 0, 50))
+local btnSky2 = makeBtn("Sky2", "skybox 2", UDim2.new(0.632892787, 0, 0.132315516, 0), UDim2.new(0, 112, 0, 50))
+local btnSlap = makeBtn("Slap", "k00pkidd gui f3x", UDim2.new(0.441997051, 0, 0.793893158, 0), UDim2.new(0, 112, 0, 50))
+local btnDisco = makeBtn("Disco", "unmusic", UDim2.new(0.239353895, 0, 0.470737904, 0), UDim2.new(0, 112, 0, 50))
+local btnBtools = makeBtn("Btools", "Btools", UDim2.new(0.0367107205, 0, 0.132315516, 0), UDim2.new(0, 112, 0, 50))
+local btnSky3 = makeBtn("Sky3", "skybox 3", UDim2.new(0.822320104, 0, 0.625954211, 0), UDim2.new(0, 112, 0, 50))
+local btnUndisco = makeBtn("Undisco", "music 2", UDim2.new(0.441997051, 0, 0.470737904, 0), UDim2.new(0, 112, 0, 50))
+local btnMeep = makeBtn("Meep", "t00kshaf1y gui 2", UDim2.new(0.0367107205, 0, 0.625954211, 0), UDim2.new(0, 112, 0, 50), 11.000)
+local btnSky5 = makeBtn("Sky5", "skybox 5", UDim2.new(0.822320104, 0, 0.793893158, 0), UDim2.new(0, 112, 0, 50))
+local btnSky4 = makeBtn("Sky4", "skybox 4", UDim2.new(0.632892787, 0, 0.625954211, 0), UDim2.new(0, 112, 0, 50))
+local btnZ00 = makeBtn("Z00", "LNicky gui f3x", UDim2.new(0.239353895, 0, 0.625954211, 0), UDim2.new(0, 112, 0, 50))
+local btnMsg = makeBtn("Msg", "message", UDim2.new(0.441997051, 0, 0.625954211, 0), UDim2.new(0, 112, 0, 50), 11.000)
+local btnDecal = makeBtn("Decal", "decal", UDim2.new(0.441997051, 0, 0.132315516, 0), UDim2.new(0, 112, 0, 50), 12.000)
+local btnAvatar = makeBtn("Avatar", "avatar all", UDim2.new(0.239353895, 0, 0.793893158, 0), UDim2.new(0, 112, 0, 50))
+local btnR6 = makeBtn("R6", "R6", UDim2.new(0.822320104, 0, 0.302798986, 0), UDim2.new(0, 112, 0, 50))
+local btnMsg2 = makeBtn("Msg2", "loopkill all", UDim2.new(0.632892787, 0, 0.793893158, 0), UDim2.new(0, 112, 0, 50))
+local btnSky1 = makeBtn("Sky1", "skybox", UDim2.new(0.239353895, 0, 0.132315516, 0), UDim2.new(0, 112, 0, 50))
+local btnTheme = makeBtn("Theme", "theme", UDim2.new(0.0367107205, 0, 0.470737904, 0), UDim2.new(0, 112, 0, 50), 10.000)
+local btnRebuild = makeBtn("Rebuild", "Region", UDim2.new(0.822320104, 0, 0.470737904, 0), UDim2.new(0, 112, 0, 50))
+
+local function getSyncTool()
+    local tool
+    for _, v in pairs(player:GetDescendants()) do
+        if v.Name == "SyncAPI" then
+            tool = v.Parent
+            break
+        end
+    end
+    if not tool then
+        for _, v in pairs(game.ReplicatedStorage:GetDescendants()) do
+            if v.Name == "SyncAPI" then
+                tool = v.Parent
+                break
+            end
+        end
+    end
+    return tool
+end
+
+local function runSync(args)
+    local tool = getSyncTool()
+    if tool and tool.SyncAPI and tool.SyncAPI.ServerEndpoint then
+        tool.SyncAPI.ServerEndpoint:InvokeServer(unpack(args))
+    end
+end
+
+local function Sky(id)
+    local char = player.Character or player.CharacterAdded:Wait()
+    local root = char:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+    
+    local cf = root.CFrame
+    local pos = CFrame.new(math.floor(cf.X), math.floor(cf.Y), math.floor(cf.Z)) + Vector3.new(0,6,0)
+    runSync({"CreatePart", "Normal", pos, workspace})
+    task.wait(0.1)
+    
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") and math.abs(v.Position.X - pos.X) < 10 and math.abs(v.Position.Z - pos.Z) < 10 then
+            runSync({"SetName", {v}, "Skybox"})
+            runSync({"CreateMeshes", {{["Part"] = v}}})
+            runSync({"SyncMesh", {{["Part"] = v, ["MeshId"] = "rbxassetid://111891702759441"}}})
+            runSync({"SyncMesh", {{["Part"] = v, ["TextureId"] = "rbxassetid://"..id}}})
+            runSync({"SyncMesh", {{["Part"] = v, ["Scale"] = Vector3.new(7200,7200,7200)}}})
+            runSync({"SetLocked", {v}, true})
+        end
+    end
+    
+    if game.Lighting:FindFirstChild("Sky") then
+        game.Lighting.Sky:Destroy()
+    end
+end
+
+local function DecalSpam(id)
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") then
+            task.spawn(function()
+                runSync({"SetLocked", {v}, false})
+                for _, face in pairs(Enum.NormalId:GetEnumItems()) do
+                    runSync({"CreateTextures", {{["Part"] = v, ["Face"] = face, ["TextureType"] = "Decal"}}})
+                    runSync({"SyncTexture", {{["Part"] = v, ["Face"] = face, ["TextureType"] = "Decal", ["Texture"] = "rbxassetid://"..id}}})
+                end
+            end)
+        end
+    end
+end
+
+local function hdCommand(cmdStr)
+    local rs = game:GetService("ReplicatedStorage")
+    if rs:FindFirstChild("HDAdminHDClient") and rs.HDAdminHDClient.Signals:FindFirstChild("RequestCommandSilent") then
+        rs.HDAdminHDClient.Signals.RequestCommandSilent:InvokeServer(cmdStr)
+    end
+end
+
+local function rebuildEnvironment()
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local RequestCommand = ReplicatedStorage:WaitForChild("HDAdminHDClient").Signals.RequestCommandSilent
+    RequestCommand:InvokeServer(";btools me")
+    RequestCommand:InvokeServer(";fogcolor black")
+    wait(0.4)
+    RequestCommand:InvokeServer(";punish all")
+    wait(0.1)
+    
+    local player = game.Players.LocalPlayer
+    local char = player.Character
+    local backpack = player.Backpack
+    
+    local function getf3x()
+        for _, v in ipairs(backpack:GetChildren()) do
+            if v:FindFirstChild("SyncAPI") then
+                return v
+            end
+        end
+        for _, v in ipairs(char:GetChildren()) do
+            if v:FindFirstChild("SyncAPI") then
+                return v
+            end
+        end
+        return nil
+    end
+    
+    local f3x = getf3x()
+    if not f3x then warn("你没有F3X工具") return end
+    
+    local syncapi = f3x.SyncAPI
+    local serverendpoint = syncapi.ServerEndpoint
+    
+    local function delete(part)
+        local args = {
+            [1] = "Remove",
+            [2] = {[1] = part}
+        }
+        serverendpoint:InvokeServer(unpack(args))
+    end
+    
+    local function deleteall()
+        for _, v in ipairs(workspace:GetDescendants()) do
+            if v:IsA("BasePart") or v:IsA("UnionOperation") then
+                spawn(function()
+                    delete(v)
+                end)
+            end
+        end
+    end
+    
+    deleteall()
+    RequestCommand:InvokeServer(";fogcolor black ;time")
+    
+    local function makerealmbase()
+        local position = CFrame.new(0, 5, 0)
+        local base = serverendpoint:InvokeServer("CreatePart", "Normal", position, workspace)
+        -- ... 其他重建代码 ...
+    end
+    
+    local function sky()
+        local position = CFrame.new(0, 5, 0)
+        local sky = serverendpoint:InvokeServer("CreatePart", "Normal", position, workspace)
+        -- ... 其他天空代码 ...
+    end
+    
+    local function realm()
+        sky()
+        makerealmbase()
+    end
+    
+    realm()
+    RequestCommand:InvokeServer(";res all")
+end
+
+-- 按钮点击事件
+btnHint.MouseButton1Click:Connect(function()
+    hdCommand(";title all team y00klh0H4x join today!")
+end)
+
+btnSky1.MouseButton1Click:Connect(function()
+    Sky("71374213142418")
+end)
+
+btnSky2.MouseButton1Click:Connect(function()
+    Sky("94477536311917")
+end)
+
+btnSky3.MouseButton1Click:Connect(function()
+    Sky("115667025445566")
+end)
+
+btnSky4.MouseButton1Click:Connect(function()
+    Sky("75219444165420")
+end)
+
+btnSky5.MouseButton1Click:Connect(function()
+    Sky("71374213142418")
+end)
+
+btnSlap.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-k00pgui-v8-F3X-EDITON-52670"))()
+end)
+
+btnMeep.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaduhuhBL/idk/1953f4458612bc184b930ba3c84817326bf19b1a/djjs"))()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaduhuhBL/hsha/00b230415437cbcf390efbd632d1745a4fd13f14/haj"))()
+end)
+
+btnZ00.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-LNicky-Ultimate-F3X-Gui-42094"))()
+end)
+
+btnDisco.MouseButton1Click:Connect(function()
+    hdCommand(";unmusic")
+end)
+
+btnUndisco.MouseButton1Click:Connect(function()
+    hdCommand(";music 1847661821 ;volume inf ;pitch 0.123")
+end)
+
+btnBtools.MouseButton1Click:Connect(function()
+    hdCommand(";btools")
+end)
+
+btnDecal.MouseButton1Click:Connect(function()
+    DecalSpam("1847661821")
+end)
+
+btnAvatar.MouseButton1Click:Connect(function()
+    hdCommand(";r6 all")
+    hdCommand(";Char all abcdefghjkr9")
+end)
+
+btnR6.MouseButton1Click:Connect(function()
+    hdCommand(";r6")
+end)
+
+btnMsg.MouseButton1Click:Connect(function()
+    hdCommand(";serverMessage team y00klh0H4x join today!")
+end)
+
+btnMsg2.MouseButton1Click:Connect(function()
+    hdCommand(";loopkill all")
+end)
+
+btnTheme.MouseButton1Click:Connect(function()
+    hdCommand(";music 1839246711")
+    hdCommand(";volume Inf ;pitch 0.6")
+end)
+
+btnRebuild.MouseButton1Click:Connect(function()
+    rebuildEnvironment()
+    print("重建环境执行")
+end)
+
+local dragFrame = Instance.new("Frame")
+dragFrame.Name = "DragFrame"
+dragFrame.Parent = Frame
+dragFrame.BackgroundColor3 = Color3.fromRGB(160, 32, 240)
+dragFrame.BorderSizePixel = 0
+dragFrame.Size = UDim2.new(1, 0, 0, 30)  
+dragFrame.ZIndex = 2
+
+TextLabel.Parent = dragFrame
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+
+local dragEvents = dragFrame  
+
+dragEvents.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = Frame.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+dragEvents.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        local delta = input.Position - dragStart
+        Frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
